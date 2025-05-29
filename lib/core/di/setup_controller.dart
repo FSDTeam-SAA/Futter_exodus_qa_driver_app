@@ -1,0 +1,90 @@
+import 'package:exodus_diver/core/di/service_locator.dart';
+import 'package:exodus_diver/core/services/app_state_service.dart';
+import 'package:exodus_diver/core/services/secure_store_services.dart';
+import 'package:exodus_diver/domain/repositories/driver/list_of_schedule_repository.dart';
+import 'package:exodus_diver/domain/repositories/driver/ticket_scan_repository.dart';
+import 'package:exodus_diver/domain/repositories/driver/trip_details_repository.dart';
+import 'package:exodus_diver/domain/usecases/auth/change_password_usecases.dart';
+import 'package:exodus_diver/domain/usecases/auth/reset_password_usecases.dart';
+import 'package:exodus_diver/domain/usecases/auth/verify_otp_usecase.dart';
+import 'package:exodus_diver/domain/usecases/bookARide/list_of_available_suttles_usecase.dart';
+import 'package:exodus_diver/domain/usecases/bookARide/list_of_routes_usecase.dart';
+import 'package:exodus_diver/domain/usecases/home/get_home_data.dart';
+import 'package:exodus_diver/domain/usecases/auth/login_usecase.dart';
+import 'package:exodus_diver/domain/usecases/home/notification_data_usecase.dart';
+import 'package:exodus_diver/domain/usecases/userProfile/ride_history_usecase.dart';
+import 'package:exodus_diver/presentation/screens/auth/controllers/login_controller.dart';
+import 'package:exodus_diver/presentation/screens/auth/controllers/password_reset_controller.dart';
+import 'package:exodus_diver/presentation/screens/auth/controllers/verify_code_controller.dart';
+import 'package:exodus_diver/presentation/screens/book_a_ride/controllers/list_of_routs.dart';
+import 'package:exodus_diver/presentation/screens/driver/home/controller/get_list_of_schedule_controller.dart';
+import 'package:exodus_diver/presentation/screens/driver/home/controller/trip_details_controller.dart';
+import 'package:exodus_diver/presentation/screens/driver/scan/controllers/ticket_scan_controller.dart';
+import 'package:exodus_diver/presentation/screens/home/controller/home_controller.dart';
+import 'package:exodus_diver/presentation/screens/notification/controllers/notification_controller.dart';
+import 'package:exodus_diver/presentation/screens/profile/controllers/profile_controller.dart';
+import 'package:exodus_diver/presentation/screens/profile/controllers/ride_history_controller.dart';
+
+import '../services/socket_services.dart';
+
+void setupController() {
+  sl.registerFactory(
+    () => LoginController(
+      sl<LoginUsecase>(),
+      sl<SecureStoreServices>(),
+      sl<SocketService>(),
+    ),
+  );
+
+  sl.registerFactory(() => VerifyCodeController(sl<VerfifyOTPUseCase>()));
+
+  // Password Controllers
+  sl.registerFactory(
+    () => PasswordResetController(
+      resetPasswordUseCase: sl<ResetPasswordUseCase>(),
+      changePasswordUseCase: sl<ChangePasswordUseCase>(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => HomeController(sl<AppStateService>(), sl<GetHomeDataUsecase>()),
+  );
+
+  sl.registerFactory(() => ProfileController(sl<SecureStoreServices>()));
+
+  sl.registerFactory(
+    () => NotificationController(
+      sl<NotificationDataUsecase>(),
+      sl<SocketService>(),
+    ),
+  );
+
+  sl.registerFactory(() => RideHistoryController(sl<RideHistoryUsecase>()));
+
+  // Book A Ride Controllers
+  // sl.registerFactory(() => BookARideController(sl<ListOfRoutesUsecase>()));
+  sl.registerFactory(
+    () => ListOfRouts(
+      sl<ListOfRoutesUsecase>(),
+      sl<GetAvailableShuttlesUseCase>(),
+    ),
+  );
+
+  /// [Driver Controllers]
+  ///
+  sl.registerFactory(
+    () => GetListOfScheduleController(
+      listOfScheduleRepository: sl<ListOfScheduleRepository>(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => TripDetailsController(tripDetailsRepository: sl<TripDetailsRepository>()),
+  );
+
+  sl.registerFactory(
+    () => TicketScanController(
+      ticketScanRepository: sl<TicketScanRepository>(),
+    ),
+  );
+}
