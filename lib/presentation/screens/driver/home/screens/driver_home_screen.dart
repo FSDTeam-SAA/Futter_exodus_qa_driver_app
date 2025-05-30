@@ -25,7 +25,7 @@ class DriverHomeScreen extends StatefulWidget {
   State<DriverHomeScreen> createState() => _DriverHomeScreenState();
 }
 
-class _DriverHomeScreenState extends State<DriverHomeScreen> {
+class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
   final _controller = sl<HomeController>();
   final profileController = sl<ProfileController>();
   final _getListOfScheduleController = sl<GetListOfScheduleController>();
@@ -42,6 +42,13 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
     _controller.dispose();
     // _getListOfScheduleController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didPopNext() {
+    // _controller.getUserData();
+    _getListOfScheduleController.fetchSchedules();
+    setState(() {});
   }
 
   @override
@@ -71,7 +78,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                 children: [
                   /// [Title Text Widget]
                   TitleTextWidget(
-                    title: "Your Next Ride",
+                    title: "My Trips",
                     icon: Icons.calendar_today_outlined,
                   ),
 

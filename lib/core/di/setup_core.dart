@@ -6,7 +6,6 @@ import 'package:exodus_diver/presentation/core/services/app_data_store.dart';
 
 // import '../network/interceptor/token_refresh_interceptor.dart';
 import '../services/app_state_service.dart';
-import '../services/socket_services.dart';
 
 void setupCore() {
   sl.registerLazySingleton(() => ApiClient());
@@ -21,8 +20,5 @@ void setupCore() {
   sl.registerLazySingleton(() => AppStateService());
   sl.registerLazySingleton<AppDataStore>(() => AppDataStore());
 
-  // Register SocketService as a LazySingleton (global instance)
-  sl.registerLazySingleton<SocketService>(
-    () => SocketService(), // Initialize without token here
-  );
+
 }

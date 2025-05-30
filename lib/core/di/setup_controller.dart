@@ -25,14 +25,13 @@ import 'package:exodus_diver/presentation/screens/notification/controllers/notif
 import 'package:exodus_diver/presentation/screens/profile/controllers/profile_controller.dart';
 import 'package:exodus_diver/presentation/screens/profile/controllers/ride_history_controller.dart';
 
-import '../services/socket_services.dart';
 
 void setupController() {
   sl.registerFactory(
     () => LoginController(
       sl<LoginUsecase>(),
       sl<SecureStoreServices>(),
-      sl<SocketService>(),
+
     ),
   );
 
@@ -55,7 +54,7 @@ void setupController() {
   sl.registerFactory(
     () => NotificationController(
       sl<NotificationDataUsecase>(),
-      sl<SocketService>(),
+
     ),
   );
 

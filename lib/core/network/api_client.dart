@@ -49,7 +49,7 @@ class ApiClient {
 
     // Add interceptors
     // _dio.interceptors.add(TokenRefreshInterceptor(this, _secureStoreServices));
-    _dio.interceptors.add(CustomCacheInterceptor());
+    // _dio.interceptors.add(CustomCacheInterceptor());
   }
 
   // Add the refreshToken method here - it should be private
