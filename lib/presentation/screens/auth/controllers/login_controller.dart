@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:exodus_diver/core/constants/api/api_driver_constant.dart';
 import 'package:exodus_diver/core/constants/app/key_constants.dart';
 import 'package:exodus_diver/core/controller/base_controller.dart';
@@ -8,7 +6,6 @@ import 'package:exodus_diver/core/routes/app_routes.dart';
 import 'package:exodus_diver/core/services/navigation_service.dart';
 import 'package:exodus_diver/core/services/secure_store_services.dart';
 import 'package:exodus_diver/core/services/socket_service.dart';
-import 'package:exodus_diver/core/services/socket_services.dart';
 import 'package:exodus_diver/domain/usecases/auth/login_usecase.dart';
 import 'package:exodus_diver/core/utils/debug_logger.dart';
 import 'package:exodus_diver/data/models/auth/login_response.dart';

@@ -8,7 +8,7 @@ class ApiDriverEndpoints {
   // Auth
   static const String login = '/auth/login';
   static const String verifyOtp = '/auth/verify';
-  // static const String forgetPassword = '/auth/forget';
+  static const String forgetPassword = '/auth/forget';
   static const String resetPassword = '/auth/reset-password';
   static const String changePassword = '/auth/change-password';
   static const String getUserData = '/auth/user-data';

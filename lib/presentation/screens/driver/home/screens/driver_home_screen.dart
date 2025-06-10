@@ -18,6 +18,8 @@ import 'package:exodus_diver/presentation/widgets/build_title.dart';
 import 'package:exodus_diver/presentation/widgets/custom_cached_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../core/utils/snackbar_utils.dart';
+
 class DriverHomeScreen extends StatefulWidget {
   const DriverHomeScreen({super.key});
 
@@ -77,10 +79,12 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
                 ),
                 children: [
                   /// [Title Text Widget]
-                  TitleTextWidget(
-                    title: "My Trips",
-                    icon: Icons.calendar_today_outlined,
-                  ),
+                  // TitleTextWidget(
+                  //   title: "My Trips",
+                  //   icon: Icons.calendar_today_outlined,
+                  //   // schedules: schedules,
+                  //   onIconTap: () => _showCustomCalendar(context),
+                  // ),
 
                   /// [Scheduled]
                   ///
@@ -92,6 +96,114 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
           );
         },
       ),
+    );
+  }
+
+  void _showEnhancedCalendar(
+    BuildContext context,
+    List<ScheduleModel> schedules,
+  ) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder:
+          (context) => Container(
+            height: MediaQuery.of(context).size.height * 0.8,
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                // Handle bar
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text('Trip Schedule Calendar', style: AppText.bodySemiBold),
+                const SizedBox(height: 8),
+                Text(
+                  '${schedules.length} total trips scheduled',
+                  style: AppText.smallRegular.copyWith(
+                    color: AppColors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Expanded(child: _buildScheduleCalendarView(context, schedules)),
+              ],
+            ),
+          ),
+    );
+  }
+
+  Widget _buildScheduleCalendarView(
+    BuildContext context,
+    List<ScheduleModel> schedules,
+  ) {
+    // Group schedules by date
+    final Map<String, List<ScheduleModel>> schedulesByDate = {};
+    for (final schedule in schedules) {
+      final dateKey =
+          '${schedule.date.year}-${schedule.date.month}-${schedule.date.day}';
+      schedulesByDate[dateKey] = schedulesByDate[dateKey] ?? [];
+      schedulesByDate[dateKey]!.add(schedule);
+    }
+
+    return ListView.builder(
+      itemCount: schedulesByDate.keys.length,
+      itemBuilder: (context, index) {
+        final dateKey = schedulesByDate.keys.elementAt(index);
+        final dateSchedules = schedulesByDate[dateKey]!;
+        final date = dateSchedules.first.date;
+
+        return Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: ExpansionTile(
+            iconColor: AppColors.secondary,
+            collapsedIconColor: AppColors.secondary,
+            title: Text(
+              '${date.day}/${date.month}/${date.year}',
+              style: AppText.bodySemiBold,
+            ),
+            subtitle: Text(
+              '${dateSchedules.length} trip(s)',
+              style: AppText.smallRegular.copyWith(color: AppColors.secondary),
+            ),
+            children:
+                dateSchedules
+                    .map(
+                      (schedule) => ListTile(
+                        leading: Icon(
+                          Icons.directions_bus,
+                          color: AppColors.secondary,
+                        ),
+                        title: Text(
+                          '${schedule.source} → ${schedule.destination}',
+                          style: AppText.bodyRegular,
+                        ),
+                        subtitle: Text(
+                          '${schedule.departureTime} - ${schedule.arrivalTime}',
+                          style: AppText.bodyRegular,
+                        ),
+                        trailing: Text(
+                          '${schedule.totalSeatBooked}/${schedule.totalSeat}',
+                          style: AppText.smallMedium,
+                        ),
+                        onTap: () {
+                          Navigator.pop(context);
+                          // Navigate to trip details or filter by this specific trip
+                        },
+                      ),
+                    )
+                    .toList(),
+          ),
+        );
+      },
     );
   }
 
@@ -108,18 +220,28 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
         }
 
         final schedules = snapshot.data!;
+
+        // Update the TitleTextWidget to include schedules
         return Column(
-          children:
-              schedules
-                  .map(
-                    (schedule) => Column(
-                      children: [
-                        _buildScheduleTile(schedule),
-                        if (schedules.last != schedule) Gap.h16,
-                      ],
-                    ),
-                  )
-                  .toList(),
+          children: [
+            // Move TitleTextWidget here and pass schedules
+            TitleTextWidget(
+              title: "My Trips",
+              icon: Icons.calendar_today_outlined,
+              schedules: schedules, // Pass the schedules here
+              onIconTap: () => _showEnhancedCalendar(context, schedules),
+            ),
+            const SizedBox(height: 16),
+            // Rest of your schedule tiles
+            ...schedules.map(
+              (schedule) => Column(
+                children: [
+                  _buildScheduleTile(schedule),
+                  if (schedules.last != schedule) Gap.h16,
+                ],
+              ),
+            ),
+          ],
         );
       },
     );
@@ -136,6 +258,14 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
             schedule.date.toString(),
             schedule.departureTime,
           );
+
+          if (schedule.totalSeatBooked == 0 && mounted) {
+            SnackbarUtils.showSnackbar(
+              context,
+              message: 'No passengers booked for this trip yet',
+              type: SnackbarType.info,
+            );
+          }
 
           if (data.isNotEmpty) {
             NavigationService().sailTo(
@@ -329,20 +459,20 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
           ),
 
           /// [Change Password] ListTile
-          ///
-          ListTile(
-            leading: Image.asset(
-              "assets/icons/password.png",
-              width: 18,
-              height: 18,
-              color: AppColors.secondary,
-            ),
-            title: Text('Change Password', style: AppText.smallMedium),
-            onTap: () {
-              Navigator.pop(context); // Close the drawer
-              NavigationService().sailTo(AppRoutes.changePassword);
-            },
-          ),
+          ///`?` [Todo: Check if need]
+          // ListTile(
+          //   leading: Image.asset(
+          //     "assets/icons/password.png",
+          //     width: 18,
+          //     height: 18,
+          //     color: AppColors.secondary,
+          //   ),
+          //   title: Text('Change Password', style: AppText.smallMedium),
+          //   onTap: () {
+          //     Navigator.pop(context); // Close the drawer
+          //     NavigationService().sailTo(AppRoutes.changePassword);
+          //   },
+          // ),
 
           /// [About App] ListTile
           ///

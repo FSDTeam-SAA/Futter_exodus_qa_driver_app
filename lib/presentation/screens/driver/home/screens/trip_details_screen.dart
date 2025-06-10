@@ -1,12 +1,9 @@
-import 'dart:convert';
-
 import 'package:exodus_diver/core/constants/app/app_colors.dart';
 import 'package:exodus_diver/core/constants/app/app_gap.dart';
 import 'package:exodus_diver/core/constants/app/app_sizes.dart';
 import 'package:exodus_diver/core/routes/app_routes.dart';
 import 'package:exodus_diver/core/services/navigation_service.dart';
 import 'package:exodus_diver/core/theme/text_style.dart';
-import 'package:exodus_diver/core/utils/debug_logger.dart';
 import 'package:exodus_diver/core/utils/extensions/string_extensions.dart';
 import 'package:exodus_diver/data/models/driver/schedule_model.dart';
 import 'package:exodus_diver/data/models/driver/trip_details_model.dart';

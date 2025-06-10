@@ -5,8 +5,6 @@ import 'package:exodus_diver/domain/usecases/auth/check_auth_status_usecase.dart
 import 'package:exodus_diver/presentation/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/socket/socket_constants.dart';
-import '../../../../core/services/socket_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

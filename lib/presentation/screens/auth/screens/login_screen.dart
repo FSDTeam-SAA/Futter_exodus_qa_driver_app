@@ -1,7 +1,6 @@
 import 'package:exodus_diver/core/constants/app/app_colors.dart';
 import 'package:exodus_diver/core/constants/app/app_gap.dart';
 import 'package:exodus_diver/core/constants/app/app_padding.dart';
-import 'package:exodus_diver/core/constants/app/app_sizes.dart';
 import 'package:exodus_diver/core/di/service_locator.dart';
 import 'package:exodus_diver/core/routes/app_routes.dart';
 import 'package:exodus_diver/core/theme/text_style.dart';

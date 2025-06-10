@@ -1,16 +1,13 @@
 import 'package:exodus_diver/core/constants/api/cache_constants.dart';
-import 'package:exodus_diver/core/constants/socket/socket_constants.dart';
 import 'package:exodus_diver/core/di/service_locator.dart';
 import 'package:exodus_diver/core/network/models/hive_cache_model.dart';
 import 'package:exodus_diver/core/routes/app_routes.dart';
 import 'package:exodus_diver/core/routes/route_generator.dart';
 import 'package:exodus_diver/core/services/navigation_service.dart';
-import 'package:exodus_diver/core/services/socket_service.dart';
 import 'package:exodus_diver/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'core/services/location_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

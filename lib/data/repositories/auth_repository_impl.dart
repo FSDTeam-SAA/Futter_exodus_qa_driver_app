@@ -41,6 +41,15 @@ class AuthRepositoryImpl implements AuthRepository {
     );
   }
 
+    @override
+  Future<ApiResult<void>> forgatePassword(String email) {
+    return _apiClient.post(
+      ApiDriverEndpoints.forgetPassword,
+      data: {"email": email},
+      fromJsonT: (json) => {},
+    );
+  }
+
 
   @override
   Future<ApiResult<void>> resetPassword(

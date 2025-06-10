@@ -5,6 +5,7 @@ import 'package:exodus_diver/domain/repositories/driver/list_of_schedule_reposit
 import 'package:exodus_diver/domain/repositories/driver/ticket_scan_repository.dart';
 import 'package:exodus_diver/domain/repositories/driver/trip_details_repository.dart';
 import 'package:exodus_diver/domain/usecases/auth/change_password_usecases.dart';
+import 'package:exodus_diver/domain/usecases/auth/forgate_password_usecases.dart';
 import 'package:exodus_diver/domain/usecases/auth/reset_password_usecases.dart';
 import 'package:exodus_diver/domain/usecases/auth/verify_otp_usecase.dart';
 import 'package:exodus_diver/domain/usecases/bookARide/list_of_available_suttles_usecase.dart';
@@ -40,6 +41,7 @@ void setupController() {
   // Password Controllers
   sl.registerFactory(
     () => PasswordResetController(
+      forgotPasswordUseCase: sl<ForgotPasswordUseCase>(),
       resetPasswordUseCase: sl<ResetPasswordUseCase>(),
       changePasswordUseCase: sl<ChangePasswordUseCase>(),
     ),

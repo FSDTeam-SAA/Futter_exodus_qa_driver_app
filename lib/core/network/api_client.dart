@@ -1,12 +1,10 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:exodus_diver/core/constants/api/api_constants_endpoints.dart';
 import 'package:exodus_diver/core/constants/app/key_constants.dart';
 import 'package:exodus_diver/core/network/api_result.dart';
 import 'package:exodus_diver/core/network/models/base_response.dart';
 import 'package:exodus_diver/core/network/dio_error_handler.dart';
-import 'package:exodus_diver/core/network/interceptor/custom_cache_interceptor.dart';
 import 'package:exodus_diver/core/services/secure_store_services.dart';
 import 'package:exodus_diver/core/utils/debug_logger.dart';
 

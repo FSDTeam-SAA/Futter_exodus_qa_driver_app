@@ -2,7 +2,6 @@ import 'package:exodus_diver/core/di/service_locator.dart';
 import 'package:exodus_diver/core/services/navigation_service.dart';
 import 'package:exodus_diver/core/utils/debug_logger.dart';
 import 'package:exodus_diver/core/utils/extensions/code_input_decoration_extensions.dart';
-import 'package:exodus_diver/domain/usecases/auth/verify_otp_usecase.dart';
 import 'package:exodus_diver/presentation/screens/auth/controllers/verify_code_controller.dart';
 import 'package:exodus_diver/presentation/widgets/form_error_message.dart';
 import 'package:flutter/material.dart';
@@ -16,9 +15,9 @@ import 'package:exodus_diver/presentation/widgets/app_logo.dart';
 import 'package:exodus_diver/presentation/widgets/app_scaffold.dart';
 
 class SecurityCodeScreen extends StatefulWidget {
-  final String? email;
+  final String email;
   final bool fromLogin;
-  const SecurityCodeScreen({super.key, this.email, this.fromLogin = false});
+  const SecurityCodeScreen({super.key, required this.email, this.fromLogin = false});
 
   @override
   State<SecurityCodeScreen> createState() => _SecurityCodeScreenState();

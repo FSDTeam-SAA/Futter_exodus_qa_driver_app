@@ -10,6 +10,8 @@ import 'package:exodus_diver/domain/usecases/auth/login_usecase.dart';
 import 'package:exodus_diver/domain/usecases/home/notification_data_usecase.dart';
 import 'package:exodus_diver/domain/usecases/userProfile/ride_history_usecase.dart';
 
+import '../../domain/usecases/auth/forgate_password_usecases.dart';
+
 void setupUseCase() {
   sl.registerLazySingleton(() => CheckAuthStatusUsecase(sl()));
   sl.registerLazySingleton(() => LoginUsecase(sl()));
@@ -18,6 +20,7 @@ void setupUseCase() {
   sl.registerLazySingleton(() => NotificationDataUsecase(sl()));
 
   // Password Usecases
+  sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
   sl.registerLazySingleton(() => ChangePasswordUseCase(sl()));
   sl.registerLazySingleton(() => ResetPasswordUseCase(sl()));
 

@@ -20,6 +20,8 @@ import 'package:exodus_diver/presentation/screens/profile/screens/user_profile_s
 import 'package:exodus_diver/presentation/screens/splash/screens/splash_screen.dart';
 import 'package:exodus_diver/presentation/screens/subscriptions/screens/subscriptions.dart';
 import 'package:flutter/material.dart';
+import '../../presentation/screens/auth/screens/create_new_password.dart';
+import '../../presentation/screens/auth/screens/forgot_password.dart';
 import 'app_routes.dart';
 
 class RouteGenerator {
@@ -34,12 +36,18 @@ class RouteGenerator {
         return SlideLeftTransition(page: LoginScreen());
       // case AppRoutes.signup:
       //   return SlideLeftTransition(page: SignupScreen());
-      // case AppRoutes.forgatePassword:
-      //   return SlideLeftTransition(page: ForgotPasswordScreen());
+      case AppRoutes.forgatePassword:
+        return SlideLeftTransition(page: ForgotPasswordScreen());
       case AppRoutes.codeVerify:
-        return SlideLeftTransition(page: SecurityCodeScreen());
-      // case AppRoutes.createNewPassword:
-      //   return SlideLeftTransition(page: CreateNewPasswordScreen());
+        final args = settings.arguments as Map<String, dynamic>?;
+        return SlideLeftTransition(
+          page: SecurityCodeScreen(
+            email: args?['email'],
+            fromLogin: args?['fromLogin'] ?? false,
+          ),
+        );
+      case AppRoutes.changePassword:
+        return SlideLeftTransition(page: CreateNewPasswordScreen());
 
       /// [App Bottom Navbar]
       case AppRoutes.bottomNavbar:
