@@ -232,15 +232,19 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
               onIconTap: () => _showEnhancedCalendar(context, schedules),
             ),
             const SizedBox(height: 16),
-            // Rest of your schedule tiles
-            ...schedules.map(
-              (schedule) => Column(
-                children: [
-                  _buildScheduleTile(schedule),
-                  if (schedules.last != schedule) Gap.h16,
-                ],
+
+            // Show loading indicator while building schedule tiles
+            if (schedules.isEmpty)
+              const Center(child: CircularProgressIndicator())
+            else
+              ...schedules.map(
+                (schedule) => Column(
+                  children: [
+                    _buildScheduleTile(schedule),
+                    if (schedules.last != schedule) Gap.h16,
+                  ],
+                ),
               ),
-            ),
           ],
         );
       },
