@@ -316,14 +316,14 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> with RouteAware {
 
                             Row(
                               children: [
-                                Text(schedule.departureTime),
+                                Text(schedule.arrivalTime),
                                 Gap.w8,
                                 Image.asset(
                                   height: 15,
                                   "assets/icons/from_to.png",
                                 ),
                                 Gap.w8,
-                                Text(schedule.arrivalTime),
+                                Text(schedule.departureTime),
                               ],
                             ),
                             // Text(
